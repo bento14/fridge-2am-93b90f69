@@ -27,6 +27,8 @@ def check_gate(line: str) -> None:
     assert 1 <= len(line) <= 100, len(line)
     assert len(line.split()) <= 15, len(line.split())
     assert line.strip() and "\n" not in line
+    # Finisher second pass: no leading/trailing space may pad the line.
+    assert line == line.strip()
 
 
 def main() -> None:
